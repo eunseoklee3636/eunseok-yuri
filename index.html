@@ -135,10 +135,9 @@ footer .en{font-size:22px;color:var(--acc);display:block;margin-bottom:2px}
 .bgm svg{width:20px;height:20px}
 .bgm.on svg{animation:spin 6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.share{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 28px 8px}
+.share{display:grid;padding:0 28px 8px}
+.share:has(.kakao[hidden]){display:none}
 .share .kakao{background:#fee500;border-color:#fee500;color:#191919}
-.share .kakao[hidden]{display:none}
-.share .kakao[hidden]+.btn{grid-column:1/-1}
 .toast{position:fixed;left:50%;bottom:40px;transform:translate(-50%,20px);background:rgba(40,52,36,.92);color:#fff;font-size:14px;padding:10px 18px;border-radius:20px;opacity:0;transition:.3s;z-index:60;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 /* 등장 효과 */
@@ -321,9 +320,7 @@ footer .en{font-size:22px;color:var(--acc);display:block;margin-bottom:2px}
 </div>
 
 <div class="share">
-  <button class="btn kakao" id="kakao" type="button" hidden>카카오톡으로 보내기</button>
-  <button class="btn" id="copylink" type="button">청첩장 링크 복사</button>
-</div>
+  <button class="btn kakao" id="kakao" type="button" hidden>카카오톡으로 보내기</button></div>
 <footer><span class="en">Eunseok &amp; Yuri</span>2027. 02. 27</footer>
 </div>
 
@@ -439,11 +436,8 @@ footer .en{font-size:22px;color:var(--acc);display:block;margin-bottom:2px}
     } else { audio.pause(); bgm.classList.remove("on"); bgm.setAttribute("aria-label", "배경음악 켜기"); }
   });
 
-  // 링크 복사, 카카오톡 공유
+  // 카카오톡 공유
   const SITE = location.origin + location.pathname.replace(/index\.html$/, "");
-  document.getElementById("copylink").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(SITE); say("링크가 복사되었습니다"); } catch { say(SITE); }
-  });
   const KAKAO_KEY = ""; // 카카오 디벨로퍼스 JavaScript 키를 넣으면 카톡 버튼이 나타나요
   if (KAKAO_KEY) {
     const sdk = document.createElement("script");
