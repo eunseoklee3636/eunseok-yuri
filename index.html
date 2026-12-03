@@ -529,7 +529,14 @@ footer .en{font-size:22px;color:var(--acc);display:block;margin-bottom:2px}
   }
 
   // 방명록 (파이어베이스 설정을 넣으면 켜져요)
-  const FIREBASE_CONFIG = null;
+  const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyAdbMi0-Fslr-x4BLScXmkGGxtEDzY-1ig",
+    authDomain: "eunseok-yuri-wedding.firebaseapp.com",
+    projectId: "eunseok-yuri-wedding",
+    storageBucket: "eunseok-yuri-wedding.firebasestorage.app",
+    messagingSenderId: "661028638946",
+    appId: "1:661028638946:web:cba56362cc796e2f8e0ebb"
+  };
   const gbSec = document.getElementById("guestbook");
   const gbList = document.getElementById("gbList"), gbAllList = document.getElementById("gbAllList");
   const gbWriteModal = document.getElementById("gbWriteModal"), gbAllModal = document.getElementById("gbAllModal");
