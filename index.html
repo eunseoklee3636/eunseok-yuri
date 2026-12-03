@@ -144,6 +144,30 @@ footer .en{font-size:22px;color:var(--acc);display:block;margin-bottom:2px}
 .share{display:grid;padding:0 28px 8px}
 .share:has(.kakao[hidden]){display:none}
 .share .kakao{background:#fee500;border-color:#fee500;color:#191919}
+/* 방명록 */
+.gb-list{display:grid;gap:10px;text-align:left}
+.gb-item{background:var(--card);border:1px solid var(--line);padding:14px 16px;border-radius:2px}
+.gb-item .hd{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.gb-item b{font-size:15px;font-weight:700}
+.gb-item time{font-size:12px;color:var(--muted)}
+.gb-item p{font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.gb-empty{font-size:14px;color:var(--muted);padding:22px 0;text-align:center}
+.gb-btns{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.gb-btns .btn{padding:0 18px;min-width:96px}
+#gbWrite{margin-left:auto}
+[hidden]{display:none!important}
+.modal{position:fixed;inset:0;z-index:55;background:rgba(25,35,22,.5);display:none;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.sheet{width:100%;max-width:430px;max-height:86svh;overflow:auto;background:var(--paper);padding:24px 22px 28px;border-radius:14px 14px 0 0;text-align:left}
+.sheet h3{font-weight:400;font-size:18px;color:var(--acc);margin:0 0 16px;display:flex;justify-content:space-between;align-items:center}
+.sheet h3 button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;font-size:20px;color:var(--muted);margin:-10px -10px -10px 0}
+.sheet label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+.sheet input,.sheet textarea{width:100%;font:16px "Gowun Batang",serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:2px;padding:11px 12px}
+.sheet textarea{min-height:120px;resize:vertical}
+.sheet input:focus,.sheet textarea:focus{outline:2px solid var(--acc);outline-offset:0;border-color:transparent}
+.sheet .count{font-size:12px;color:var(--muted);text-align:right;margin-top:4px}
+.sheet .submit{width:100%;margin-top:18px;background:var(--acc);border-color:var(--acc);color:#fff}
+.sheet .submit:disabled{opacity:.5}
 .toast{position:fixed;left:50%;bottom:40px;transform:translate(-50%,20px);background:rgba(40,52,36,.92);color:#fff;font-size:14px;padding:10px 18px;border-radius:20px;opacity:0;transition:.3s;z-index:60;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 /* 등장 효과 */
@@ -313,9 +337,18 @@ footer .en{font-size:22px;color:var(--acc);display:block;margin-bottom:2px}
   </details>
 </section>
 
+<section class="rv" id="guestbook" hidden>
+  <h2>방명록</h2>
+  <p class="sub">두 사람에게 축하의 한마디를 남겨 주세요.</p>
+  <div class="gb-list" id="gbList"><p class="gb-empty">불러오는 중…</p></div>
+  <div class="gb-btns">
+    <button class="btn" type="button" id="gbAll">전체보기</button>
+    <button class="btn" type="button" id="gbWrite">작성</button>
+  </div>
+</section>
+
 <section class="rv">
-  <h2>함께한 시간</h2>
-  <p class="sub en" style="font-size:16px">Since 2024. 08. 01</p>
+  <h2>함께한 시간</h2>  <p class="sub en" style="font-size:16px">Since 2024. 08. 01</p>
   <p class="since" id="since">&nbsp;</p>
 </section>
 
@@ -342,8 +375,24 @@ footer .en{font-size:22px;color:var(--acc);display:block;margin-bottom:2px}
   <div class="track" id="track"></div>
   <p class="cnt" id="cnt"></p>
 </div>
+<div class="modal" id="gbWriteModal" role="dialog" aria-modal="true" aria-labelledby="gbWriteTitle">
+  <form class="sheet" id="gbForm">
+    <h3 id="gbWriteTitle">방명록 작성 <button type="button" data-close aria-label="닫기">✕</button></h3>
+    <label for="gbName">이름</label>
+    <input id="gbName" maxlength="20" autocomplete="name" required>
+    <label for="gbMsg">축하 메시지</label>
+    <textarea id="gbMsg" maxlength="500" required></textarea>
+    <p class="count"><span id="gbCount">0</span> / 500</p>
+    <button class="btn submit" type="submit">남기기</button>
+  </form>
+</div>
+<div class="modal" id="gbAllModal" role="dialog" aria-modal="true" aria-labelledby="gbAllTitle">
+  <div class="sheet">
+    <h3 id="gbAllTitle">방명록 <button type="button" data-close aria-label="닫기">✕</button></h3>
+    <div class="gb-list" id="gbAllList"></div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
-
 <script>
 {
   const WEDDING = new Date(2027, 1, 27, 14, 0, 0);
@@ -477,6 +526,58 @@ footer .en{font-size:22px;color:var(--acc);display:block;margin-bottom:2px}
       });
     };
     document.head.appendChild(sdk);
+  }
+
+  // 방명록 (파이어베이스 설정을 넣으면 켜져요)
+  const FIREBASE_CONFIG = null;
+  const gbSec = document.getElementById("guestbook");
+  const gbList = document.getElementById("gbList"), gbAllList = document.getElementById("gbAllList");
+  const gbWriteModal = document.getElementById("gbWriteModal"), gbAllModal = document.getElementById("gbAllModal");
+  const gbForm = document.getElementById("gbForm"), gbName = document.getElementById("gbName"), gbMsg = document.getElementById("gbMsg");
+  let gbAdd = null;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmt = d => d ? `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}` : "";
+  const item = e => `<div class="gb-item"><div class="hd"><b>${esc(e.name)}</b><time>${fmt(e.date)}</time></div><p>${esc(e.message)}</p></div>`;
+  const gbRender = list => {
+    gbList.innerHTML = list.length ? list.slice(0, 3).map(item).join("") : `<p class="gb-empty">첫 번째 축하 메시지를 남겨 주세요.</p>`;
+    gbAllList.innerHTML = list.length ? list.map(item).join("") : `<p class="gb-empty">아직 남겨진 메시지가 없어요.</p>`;
+    document.getElementById("gbAll").hidden = list.length <= 3;
+  };
+  const openModal = m => { m.classList.add("open"); document.body.style.overflow = "hidden"; };
+  const closeModal = m => { m.classList.remove("open"); document.body.style.overflow = ""; };
+  [gbWriteModal, gbAllModal].forEach(m => m.addEventListener("click", e => { if (e.target === m || e.target.closest("[data-close]")) closeModal(m); }));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") [gbWriteModal, gbAllModal].forEach(closeModal); });
+  document.getElementById("gbWrite").addEventListener("click", () => { openModal(gbWriteModal); gbName.focus(); });
+  document.getElementById("gbAll").addEventListener("click", () => openModal(gbAllModal));
+  gbMsg.addEventListener("input", () => { document.getElementById("gbCount").textContent = gbMsg.value.length; });
+  gbForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    const name = gbName.value.trim(), message = gbMsg.value.trim();
+    if (!name || !message || !gbAdd) return;
+    const btn = gbForm.querySelector(".submit"); btn.disabled = true;
+    try { await gbAdd(name, message); gbForm.reset(); document.getElementById("gbCount").textContent = "0"; closeModal(gbWriteModal); say("축하 메시지가 등록되었어요"); }
+    catch { say("등록하지 못했어요. 잠시 후 다시 시도해 주세요"); }
+    btn.disabled = false;
+  });
+  if (FIREBASE_CONFIG) {
+    gbSec.hidden = false;
+    (async () => {
+      try {
+        const V = "https://www.gstatic.com/firebasejs/10.12.2/";
+        const { initializeApp } = await import(V + "firebase-app.js");
+        const fs = await import(V + "firebase-firestore.js");
+        const col = fs.collection(fs.getFirestore(initializeApp(FIREBASE_CONFIG)), "guestbook");
+        fs.onSnapshot(fs.query(col, fs.orderBy("createdAt", "desc"), fs.limit(300)),
+          snap => gbRender(snap.docs.map(d => { const x = d.data(); return { name: x.name, message: x.message, date: x.createdAt ? x.createdAt.toDate() : new Date() }; })),
+          () => { gbList.innerHTML = `<p class="gb-empty">방명록을 불러오지 못했어요.</p>`; });
+        gbAdd = (name, message) => fs.addDoc(col, { name, message, createdAt: fs.serverTimestamp() });
+      } catch { gbList.innerHTML = `<p class="gb-empty">방명록을 불러오지 못했어요.</p>`; }
+    })();
+  } else if (location.hostname === "localhost" && location.search.includes("gbdemo")) {
+    gbSec.hidden = false;
+    const demo = [];
+    gbRender(demo);
+    gbAdd = async (name, message) => { demo.unshift({ name, message, date: new Date() }); gbRender(demo); };
   }
 
   // 스크롤 등장 효과
