@@ -35,12 +35,18 @@ p{margin:0}
 .muted{color:var(--muted)}
 .small{font-size:14px}
 /* 표지 */
-.cover{position:relative;text-align:center;height:100svh;min-height:600px;max-height:860px;padding:0}
+.cover{position:relative;overflow:hidden;text-align:center;height:100svh;min-height:600px;max-height:860px;padding:0}
 .cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,35,22,.45) 0%,rgba(25,35,22,0) 32%,rgba(25,35,22,0) 58%,rgba(25,35,22,.6) 100%)}
 .cover .top,.cover .bot{position:absolute;left:0;right:0;z-index:1;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.25)}
 .cover .top{top:7%;font-size:clamp(52px,16vw,68px);line-height:.92}
 .cover .bot{bottom:6%;font-size:15px;line-height:1.7}
 .cover .bot .en{font-size:22px;display:block;margin-bottom:6px}
+.cover .top .ch{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(10px);animation:ink .9s ease forwards}
+@keyframes ink{to{opacity:1;filter:blur(0);transform:none}}
+.cover .bot{opacity:0;animation:rise 1.4s ease forwards;animation-delay:var(--after,2.6s)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.cover img{animation:zoom 9s ease-out forwards}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
 /* 인사말 */
 .names{font-size:20px;margin-bottom:30px}
 .names b{font-weight:700}
@@ -143,7 +149,7 @@ footer .en{font-size:22px;color:var(--acc);display:block;margin-bottom:2px}
 /* 등장 효과 */
 .rv{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.bgm.on svg{animation:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.cover .top .ch,.cover .bot,.cover img{animation:none;opacity:1;filter:none;transform:none}.rv{opacity:1;transform:none;transition:none}.bgm.on svg{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -343,6 +349,12 @@ footer .en{font-size:22px;color:var(--acc);display:block;margin-bottom:2px}
   const WEDDING = new Date(2027, 1, 27, 14, 0, 0);
   const START = new Date(2024, 7, 1, 0, 0, 0);
   const PHOTOS = ["c-5","c-10","mog02938","c-7","mog01844","mog02734","mog02382","mog02602","c-4","mog03507","mog01580","mog02348"];
+
+  // 표지 글씨가 한 글자씩 써지는 효과
+  const top = document.querySelector(".cover .top");
+  let n = 0;
+  top.innerHTML = ["our", "wedding", "day"].map(w => [...w].map(c => `<span class="ch" style="animation-delay:${(0.5 + 0.16 * n++).toFixed(2)}s">${c}</span>`).join("")).join("<br>");
+  document.querySelector(".cover .bot").style.setProperty("--after", (0.5 + 0.16 * n + 0.6).toFixed(2) + "s");
 
   // 달력
   const cal = document.getElementById("cal");
