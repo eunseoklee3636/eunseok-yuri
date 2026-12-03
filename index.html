@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이은석 ♥ 이유리 결혼합니다</title>
+<meta name="description" content="2027년 2월 27일 토요일 오후 2시, HW컨벤션센터 3층 에메랄드홀">
+<meta property="og:type" content="website">
+<meta property="og:title" content="이은석 ♥ 이유리 결혼합니다">
+<meta property="og:description" content="2027년 2월 27일 토요일 오후 2시, HW컨벤션센터 3층 에메랄드홀">
+<meta property="og:image" content="images/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 다정하고 조용한 초대장, 여백이 많은 한 장의 편지
+   IDEA: 초록 잔디 위 야외 웨딩 사진첩, 페이지를 넘기듯 아래로 내려가는 청첩장
+   PICTURE: 첫 화면을 꽉 채우는 메인 사진과 그 위의 가는 영문 글씨
+   COLOUR and TYPE: 세이지 그린 바탕, 짙은 숲색 글씨, 아이보리 카드 / Cormorant Garamond + Gowun Batang
+   LAYOUT: 휴대폰 폭 한 줄 세로 흐름, 넓은 화면에서는 가운데 430px 기둥 */
+:root{color-scheme:light;--bg:#d3dfca;--paper:#edf3e6;--card:#f6f9f1;--ink:#2e3a2b;--muted:#6f7d69;--acc:#55704d;--line:#cdd9c1;--soft:#e2ebd8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Gowun Batang",serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:430px;margin:0 auto;background:var(--paper);box-shadow:0 0 60px rgba(60,80,50,.12);overflow:hidden}
+section{padding:72px 28px;text-align:center}
+.en{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:300;letter-spacing:.02em}
+h2{font-weight:400;font-size:19px;margin:0 0 6px;color:var(--acc)}
+.sub{font-size:13px;color:var(--muted);margin:0 0 34px}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+/* 표지 */
+.cover{position:relative;text-align:center;height:100svh;min-height:600px;max-height:860px;padding:0}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,35,22,.45) 0%,rgba(25,35,22,0) 32%,rgba(25,35,22,0) 58%,rgba(25,35,22,.6) 100%)}
+.cover .top,.cover .bot{position:absolute;left:0;right:0;z-index:1;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.25)}
+.cover .top{top:7%;font-size:clamp(52px,16vw,68px);line-height:.92}
+.cover .bot{bottom:6%;font-size:15px;line-height:1.7}
+.cover .bot .en{font-size:22px;display:block;margin-bottom:6px}
+/* 인사말 */
+.names{font-size:20px;margin-bottom:30px}
+.names b{font-weight:700}
+.ph{border-radius:2px;overflow:hidden}
+.full{margin:0 -28px}
+.poem{font-size:15px;line-height:2.1;margin-top:40px}
+/* 소개 */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:center}
+.pair .ph{aspect-ratio:3/4;margin-bottom:16px}
+.role{font-size:13px;color:var(--muted)}
+.who{font-size:18px;margin:-2px 0 4px}
+.bio{font-size:14px;line-height:1.9;margin:12px 0 14px}
+.parent{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+/* 예식 안내 + 달력 */
+.when{font-size:17px;line-height:1.8;margin-bottom:34px}
+.cal{background:var(--card);border:1px solid var(--line);padding:26px 18px 20px}
+.cal .mon{font-size:18px;margin-bottom:14px}
+.cal .mon .en{font-size:24px;color:var(--acc);margin-right:6px}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);row-gap:8px;font-size:14px}
+.grid7 span{height:36px;display:grid;place-items:center}
+.grid7 .h{color:var(--muted);font-size:12px;height:28px}
+.grid7 .sun{color:#b5695a}.grid7 .sat{color:#5b7a9a}
+.grid7 .on{color:#fff;font-weight:700}
+.grid7 .on i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--acc);display:grid;place-items:center}
+.dday{position:relative;padding:0;height:560px;color:#fff}
+.dday::after{content:"";position:absolute;inset:0;background:rgba(20,30,18,.38)}
+.dday .t{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px}
+.dday .num{font-family:"Cormorant Garamond",serif;font-size:64px;font-weight:300;line-height:1}
+.dday .heart{font-size:22px}
+/* 갤러리 */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 -28px}
+.gal button{all:unset;cursor:pointer;aspect-ratio:3/4;overflow:hidden;background:var(--soft)}
+.gal button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.gal img{transition:transform .5s}
+.gal button:hover img{transform:scale(1.04)}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(18,24,16,.94);display:none}
+.lb.open{display:block}
+.lb .track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.lb .track::-webkit-scrollbar{display:none}
+.lb figure{flex:0 0 100%;scroll-snap-align:center;margin:0;display:grid;place-items:center;padding:56px 12px}
+.lb figure img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.lb .x,.lb .nav{position:absolute;z-index:2;background:none;border:0;color:#fff;cursor:pointer;width:48px;height:48px;font-size:26px;font-family:inherit}
+.lb .x{top:8px;right:8px}
+.lb .prev{left:4px;top:50%;transform:translateY(-50%)}.lb .next{right:4px;top:50%;transform:translateY(-50%)}
+.lb .cnt{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#cfd8c8;font-size:13px}
+/* 타임라인 */
+.tl{position:relative;margin-top:10px}
+.tl::before{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:1px;background:var(--line)}
+.ev{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;margin-bottom:46px;position:relative}
+.ev::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:var(--acc);transform:translate(-50%,-50%)}
+.ev:last-child{margin-bottom:0}
+.ev .pic{aspect-ratio:1;overflow:hidden;border-radius:2px;box-shadow:0 6px 18px rgba(50,70,40,.12)}
+.ev .date{font-family:"Cormorant Garamond",serif;font-size:15px;color:var(--muted);margin-top:8px}
+.ev .txt{font-size:14px;line-height:1.8}
+.ev .txt b{display:block;font-size:15px;color:var(--acc);font-weight:400;margin-bottom:4px}
+.ev.r .side1{order:2}
+.hl{background:linear-gradient(transparent 55%,#dfeacb 55%)}
+.empty{width:100%;height:100%;display:grid;place-items:center;background:var(--soft);border:1px dashed #b9c7ae;color:var(--muted);font-size:12px}
+/* 오시는 길 */
+.place{font-size:18px;margin-bottom:4px}
+.map{background:#fff;border:1px solid var(--line);margin:26px 0 12px}
+.map img{height:auto}
+.btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:40px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font:14px "Gowun Batang",serif;cursor:pointer;border-radius:2px}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.way{text-align:left;border-top:1px solid var(--line);padding:22px 2px}
+.way h3{font-size:16px;font-weight:700;margin:0 0 8px;color:var(--acc)}
+.way p,.way li{font-size:14px;line-height:1.9}
+.way ul{margin:0;padding-left:18px}
+.park{background:var(--soft);padding:22px 20px;margin:0 -6px 6px;text-align:left;border-radius:2px}
+.park h3{margin-top:0}
+.tag{display:inline-block;background:#dfeacb;padding:0 6px;font-size:13px;margin-top:8px}
+/* 계좌 */
+details{background:var(--card);border:1px solid var(--line);margin-bottom:10px;text-align:left;border-radius:2px}
+summary{list-style:none;cursor:pointer;padding:15px 18px;display:flex;justify-content:space-between;font-size:15px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--muted)}
+details[open] summary::after{content:"－"}
+.acc{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-top:1px solid var(--line);font-size:14px;line-height:1.6}
+.acc .btn{min-height:36px;padding:0 14px;font-size:13px;flex:none}
+/* 함께한 시간 + 마무리 */
+.since{font-size:19px;line-height:1.7;letter-spacing:.01em}
+.since small{display:block;font-size:13px;color:var(--muted);margin-top:6px}
+.end{padding:0}
+.end .ph{aspect-ratio:3/4}
+.end .msg{padding:44px 28px 54px;font-size:15px;line-height:2}
+footer{padding:26px 20px 40px;text-align:center;font-size:12px;color:var(--muted)}
+footer .en{font-size:22px;color:var(--acc);display:block;margin-bottom:2px}
+/* 음악 버튼, 토스트 */
+.bgm{position:fixed;top:14px;right:max(14px,calc(50% - 201px));z-index:40;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.82);backdrop-filter:blur(6px);color:var(--acc);cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.bgm[hidden]{display:none}
+.bgm svg{width:20px;height:20px}
+.bgm.on svg{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:40px;transform:translate(-50%,20px);background:rgba(40,52,36,.92);color:#fff;font-size:14px;padding:10px 18px;border-radius:20px;opacity:0;transition:.3s;z-index:60;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* 등장 효과 */
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.bgm.on svg{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="cover">
+  <img src="images/cover.jpg" alt="신랑 이은석과 신부 이유리">
+  <div class="top en">our<br>wedding<br>day</div>
+  <div class="bot">
+    <span class="en">Saturday, February 27th, 2027</span>
+    이은석 · 이유리<br>
+    2027. 02. 27 토요일 오후 2시 · HW컨벤션센터
+  </div>
+</header>
+
+<section class="rv">
+  <p class="names"><b>이은석</b>, <b>이유리</b> 결혼합니다.</p>
+  <p class="small">서로를 알아가며 함께 웃었던 날들이 모여<br>이제 같은 길을 함께 걸어가려 합니다.<br><br>저희의 첫걸음을 따뜻한 마음으로<br>지켜봐 주시면 감사하겠습니다.<br>바쁘시더라도 편한 마음으로 오셔서<br>축하해 주세요.</p>
+</section>
+
+<div class="rv"><div class="ph" style="aspect-ratio:3/4"><img src="images/c-6.jpg" alt="부케를 든 두 사람" loading="lazy"></div></div>
+
+<section class="rv">
+  <div class="ph" style="aspect-ratio:4/5"><img src="images/intro.jpg" alt="잔디밭 위의 두 사람" loading="lazy"></div>
+  <p class="poem">겨울의 끝자락, 봄을 기다리는 2월에<br>우리는 서로의 계절이 되기로 했습니다.<br><br>천천히, 다정하게<br>같은 쪽을 바라보며 걸어가겠습니다.</p>
+</section>
+
+<section class="rv" style="background:var(--card)">
+  <h2>신랑 · 신부 소개</h2>
+  <p class="sub en" style="font-size:16px">Groom &amp; Bride</p>
+  <div class="pair">
+    <div>
+      <div class="ph"><img src="images/groom.jpg" alt="신랑 이은석" loading="lazy"></div>
+      <p class="role">신랑</p>
+      <p class="who">이은석</p>
+      <p class="muted small">95년 9월 14일</p>
+      <p class="bio">익산에서 태어났어요.<br>토목회사에서 일해요.<br>이야기를 잘 들어요.</p>
+      <p class="parent">이선호 · 방안자의<br>막내 아들</p>
+    </div>
+    <div>
+      <div class="ph"><img src="images/bride.jpg" alt="신부 이유리" loading="lazy"></div>
+      <p class="role">신부</p>
+      <p class="who">이유리</p>
+      <p class="muted small">96년 6월 3일</p>
+      <p class="bio">진주에서 태어났어요.<br>출판회사에서 일해요.<br>재밌는 이야기가 많아요.</p>
+      <p class="parent">이수기 · 이미숙의<br>막내 딸</p>
+    </div>
+  </div>
+</section>
+
+<section class="rv">
+  <h2>예식 안내</h2>
+  <p class="sub en" style="font-size:16px">Wedding Day</p>
+  <p class="when">2027년 2월 27일 토요일 오후 2시<br>HW컨벤션센터 3층 에메랄드홀</p>
+  <div class="cal">
+    <p class="mon"><span class="en">February</span>2월</p>
+    <div class="grid7" id="cal"></div>
+  </div>
+</section>
+
+<div class="dday rv">
+  <img src="images/dday.jpg" alt="벽돌 아치 앞의 두 사람" loading="lazy">
+  <div class="t">
+    <span class="heart">♡</span>
+    <span class="num" id="dnum">D-</span>
+    <span class="small" id="dtxt">은석 ♥ 유리의 결혼식</span>
+  </div>
+</div>
+
+<section class="rv">
+  <h2>갤러리</h2>
+  <p class="sub en" style="font-size:16px">Gallery</p>
+  <div class="gal" id="gal"></div>
+</section>
+
+<section class="rv" style="background:var(--card)">
+  <h2>우리의 시간</h2>
+  <p class="sub en" style="font-size:16px">Our Story</p>
+  <div class="tl">
+    <div class="ev">
+      <div class="side1"><div class="pic"><div class="empty">사진 준비 중</div></div><p class="date">First Meet</p></div>
+      <div class="txt"><b>첫 만남</b>우리는 <span class="hl">합정</span>에서<br>처음 만났어요.</div>
+    </div>
+    <div class="ev r">
+      <div class="side1"><div class="pic"><div class="empty">사진 준비 중</div></div><p class="date">2024.08.01</p></div>
+      <div class="txt"><b>우리의 시작</b>이날부터 우리는<br><span class="hl">연인</span>이 되었어요.</div>
+    </div>
+    <div class="ev">
+      <div class="side1"><div class="pic"><div class="empty">사진 준비 중</div></div><p class="date">2025.08.01</p></div>
+      <div class="txt"><b>1주년</b><span class="hl">함께한 1년</span><br>서로를 알아가며<br>함께 웃었던 시간</div>
+    </div>
+    <div class="ev r">
+      <div class="side1"><div class="pic"><div class="empty">사진 준비 중</div></div><p class="date">2026.08.01</p></div>
+      <div class="txt"><b>2주년</b><span class="hl">함께한 2년</span><br>평생을 함께하기로<br>약속했어요.</div>
+    </div>
+    <div class="ev">
+      <div class="side1"><div class="pic"><img src="images/c-4.jpg" alt="결혼식 날의 두 사람" loading="lazy"></div><p class="date">2027.02.27</p></div>
+      <div class="txt"><b>Wedding Day</b>저희는 이날 <span class="hl">결혼</span>해요.<br>저희의 시작을<br>축하해 주세요.</div>
+    </div>
+  </div>
+</section>
+
+<section class="rv">
+  <h2>오시는 길</h2>
+  <p class="sub en" style="font-size:16px">Location</p>
+  <p class="place">HW컨벤션센터 3층 에메랄드홀</p>
+  <p class="muted small">서울 종로구 자하문로 255 (부암동 190-3)<br>Tel. 02-396-7000</p>
+  <div class="map"><img src="images/map.jpg" alt="HW컨벤션센터 약도: 자하문터널을 지나 하림각 버스정류장 앞" loading="lazy"></div>
+  <div class="btns">
+    <a class="btn" href="https://map.naver.com/p/search/HW%EC%BB%A8%EB%B2%A4%EC%85%98%EC%84%BC%ED%84%B0" target="_blank" rel="noopener">네이버지도</a>
+    <a class="btn" href="https://map.kakao.com/link/search/HW%EC%BB%A8%EB%B2%A4%EC%85%98%EC%84%BC%ED%84%B0" target="_blank" rel="noopener">카카오맵</a>
+    <button class="btn" type="button" data-copy="서울 종로구 자하문로 255">주소 복사</button>
+  </div>
+
+  <div class="park">
+    <h3 style="font-size:16px;color:var(--acc);margin:0 0 8px">주차 안내</h3>
+    <p class="small">HW컨벤션센터 주차장을 이용하실 수 있습니다.<br>주차 요원의 안내에 따라 주차해 주세요.<br>내비게이션에 "하림각" 또는 "HW컨벤션센터"를 입력해 주세요.</p>
+    <span class="tag">주차 공간이 붐빌 수 있으니 셔틀버스 이용을 권해드려요</span>
+  </div>
+
+  <div class="way">
+    <h3>셔틀버스 (예식 시간에만 운행)</h3>
+    <p>3호선 경복궁역 3번 출구에서 수시 운행</p>
+  </div>
+  <div class="way">
+    <h3>지하철</h3>
+    <ul>
+      <li>3호선 경복궁역 3번 출구, 초록색 지선버스 이용<br><span class="muted">1711 · 7016 · 7018번은 자하문터널을 지나 더 빨라요</span></li>
+      <li>5호선 광화문역 2·3번 출구, 교보빌딩 앞 지선버스 이용</li>
+    </ul>
+  </div>
+  <div class="way">
+    <h3>버스</h3>
+    <ul>
+      <li>하림각 정류장 하차<br>초록 지선 1711 · 7016 · 7018 · 1020 · 7022 · 7212</li>
+      <li>상명대 앞 하차 후 광화문 방면 도보 5분<br>파란 간선 110 · 163</li>
+    </ul>
+  </div>
+  <div class="way">
+    <h3>자가용</h3>
+    <ul>
+      <li>시내에서: 광화문삼거리 좌회전 → 경복궁역 우회전 → 자하문터널 → 200m 앞 유턴</li>
+      <li>내부순환로 마장→성산: 국민대램프 → 북악터널 → 상명대 좌회전 → 자하문터널 방면 300m</li>
+      <li>내부순환로 성산→마장: 홍제IC → 홍은사거리 → 상명대 우회전 → 자하문터널 방면 300m</li>
+    </ul>
+  </div>
+</section>
+
+<section class="rv" style="background:var(--card)">
+  <h2>마음 전하실 곳</h2>
+  <p class="sub">멀리서도 축하의 마음을 전하고 싶으신 분들을 위해<br>계좌번호를 안내해 드립니다.</p>
+  <details>
+    <summary>신랑측</summary>
+    <div class="acc"><div>국민은행 524901-01-205846<br><span class="muted">신랑 이은석</span></div><button class="btn" type="button" data-copy="국민은행 524901-01-205846">복사</button></div>
+    <div class="acc"><div>농협 352-5622-1789-13<br><span class="muted">어머니 방안자</span></div><button class="btn" type="button" data-copy="농협 352-5622-1789-13">복사</button></div>
+  </details>
+</section>
+
+<section class="rv">
+  <h2>함께한 시간</h2>
+  <p class="sub en" style="font-size:16px">Since 2024. 08. 01</p>
+  <p class="since" id="since">&nbsp;</p>
+</section>
+
+<div class="end rv">
+  <div class="ph"><img src="images/mog02348.jpg" alt="나란히 선 두 사람" loading="lazy"></div>
+  <div class="ph"><img src="images/mog01580.jpg" alt="고개 숙여 인사하는 두 사람" loading="lazy"></div>
+  <p class="msg">함께 걸어갈 모든 날들에 감사하며<br>서로 아끼고 사랑하며 살겠습니다.<br><br>이은석 · 이유리 드림</p>
+</div>
+
+<footer><span class="en">Eunseok &amp; Yuri</span>2027. 02. 27</footer>
+</div>
+
+<button class="bgm" id="bgm" type="button" aria-label="배경음악 켜기" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+</button>
+<audio id="audio" src="music/bgm.mp3" loop preload="metadata"></audio>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <button class="x" type="button" aria-label="닫기">✕</button>
+  <button class="nav prev" type="button" aria-label="이전 사진">‹</button>
+  <button class="nav next" type="button" aria-label="다음 사진">›</button>
+  <div class="track" id="track"></div>
+  <p class="cnt" id="cnt"></p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+  const WEDDING = new Date(2027, 1, 27, 14, 0, 0);
+  const START = new Date(2024, 7, 1, 0, 0, 0);
+  const PHOTOS = ["c-5","c-10","mog02938","c-7","mog01844","mog02734","mog02382","mog02602","c-4","mog03507","c-6","mog02348"];
+
+  // 달력
+  const cal = document.getElementById("cal");
+  const first = new Date(2027, 1, 1).getDay();
+  let html = ["일","월","화","수","목","금","토"].map((d, i) => `<span class="h ${i==0?"sun":i==6?"sat":""}">${d}</span>`).join("");
+  for (let i = 0; i < first; i++) html += "<span></span>";
+  for (let d = 1; d <= 28; d++) {
+    const w = (first + d - 1) % 7;
+    html += d === 27 ? `<span class="on"><i>${d}</i></span>` : `<span class="${w==0?"sun":w==6?"sat":""}">${d}</span>`;
+  }
+  cal.innerHTML = html;
+
+  // 디데이 (매일 자동 계산)
+  const setDday = () => {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const wd = new Date(2027, 1, 27);
+    const diff = Math.round((wd - today) / 86400000);
+    const num = document.getElementById("dnum"), txt = document.getElementById("dtxt");
+    if (diff > 0) { num.textContent = "D-" + diff; txt.textContent = `은석 ♥ 유리의 결혼식이 ${diff}일 남았습니다`; }
+    else if (diff === 0) { num.textContent = "D-DAY"; txt.textContent = "오늘, 은석 ♥ 유리가 결혼합니다"; }
+    else { num.textContent = "D+" + (-diff); txt.textContent = `은석 ♥ 유리가 부부가 된 지 ${-diff}일`; }
+  };
+  setDday();
+
+  // 함께한 시간
+  const since = document.getElementById("since");
+  const tick = () => {
+    const now = new Date();
+    let y = now.getFullYear() - START.getFullYear(), m = now.getMonth() - START.getMonth(), d = now.getDate() - START.getDate();
+    if (d < 0) { m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+    if (m < 0) { y--; m += 12; }
+    const days = Math.floor((now - START) / 86400000) + 1;
+    const hh = now.getHours(), mm = now.getMinutes(), ss = now.getSeconds();
+    since.innerHTML = `${y}년 ${m}개월 ${d}일 ${hh}시간 ${mm}분 ${ss}초<small>오늘로 ${days.toLocaleString()}일째 함께하고 있어요</small>`;
+  };
+  tick(); setInterval(tick, 1000);
+  setInterval(setDday, 60000);
+
+  // 갤러리 + 크게 보기
+  const gal = document.getElementById("gal"), lb = document.getElementById("lb"), track = document.getElementById("track"), cnt = document.getElementById("cnt");
+  gal.innerHTML = PHOTOS.map((p, i) => `<button type="button" data-i="${i}" aria-label="사진 ${i+1} 크게 보기"><img src="images/${p}.jpg" alt="" loading="lazy"></button>`).join("");
+  track.innerHTML = PHOTOS.map(p => `<figure><img src="images/${p}.jpg" alt="" loading="lazy"></figure>`).join("");
+  let cur = 0;
+  const go = (i, smooth = true) => {
+    cur = Math.max(0, Math.min(PHOTOS.length - 1, i));
+    track.scrollTo({ left: cur * track.clientWidth, behavior: smooth ? "smooth" : "auto" });
+    cnt.textContent = `${cur + 1} / ${PHOTOS.length}`;
+  };
+  const close = () => { lb.classList.remove("open"); document.body.style.overflow = ""; };
+  gal.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    lb.classList.add("open"); document.body.style.overflow = "hidden";
+    go(+b.dataset.i, false);
+  });
+  track.addEventListener("scroll", () => {
+    const i = Math.round(track.scrollLeft / track.clientWidth);
+    if (i !== cur) { cur = i; cnt.textContent = `${cur + 1} / ${PHOTOS.length}`; }
+  });
+  lb.querySelector(".x").addEventListener("click", close);
+  lb.querySelector(".prev").addEventListener("click", () => go(cur - 1));
+  lb.querySelector(".next").addEventListener("click", () => go(cur + 1));
+  document.addEventListener("keydown", e => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") go(cur - 1);
+    if (e.key === "ArrowRight") go(cur + 1);
+  });
+
+  // 복사 버튼
+  const toast = document.getElementById("toast");
+  let tt;
+  const say = msg => { toast.textContent = msg; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("show"), 1800); };
+  document.addEventListener("click", async e => {
+    const b = e.target.closest("[data-copy]"); if (!b) return;
+    const text = b.dataset.copy;
+    try { await navigator.clipboard.writeText(text); say("복사되었습니다"); }
+    catch {
+      const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); say("복사되었습니다"); } catch { say(text); }
+      ta.remove();
+    }
+  });
+
+  // 배경음악 (music/bgm.mp3 파일이 있을 때만 버튼이 보여요)
+  const audio = document.getElementById("audio"), bgm = document.getElementById("bgm");
+  audio.addEventListener("loadedmetadata", () => { bgm.hidden = false; });
+  bgm.addEventListener("click", async () => {
+    if (audio.paused) {
+      try { await audio.play(); bgm.classList.add("on"); bgm.setAttribute("aria-label", "배경음악 끄기"); } catch { say("음악을 재생할 수 없어요"); }
+    } else { audio.pause(); bgm.classList.remove("on"); bgm.setAttribute("aria-label", "배경음악 켜기"); }
+  });
+
+  // 스크롤 등장 효과
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .12 });
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
