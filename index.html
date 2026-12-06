@@ -73,7 +73,7 @@ p{margin:0}
 .grid7 .on i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--acc);display:grid;place-items:center}
 .dday{position:relative;padding:0;height:560px;color:#fff}
 .dday::after{content:"";position:absolute;inset:0;background:rgba(20,30,18,.38)}
-.dday .t{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px}
+.dday .t{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:flex-start;padding-top:64px;align-items:center;gap:6px}
 .dday .num{font-family:"Cormorant Garamond",serif;font-size:64px;font-weight:300;line-height:1}
 .dday .heart{font-size:22px}
 /* 갤러리 */
@@ -239,8 +239,8 @@ footer .en{font-size:22px;color:var(--acc);display:block;margin-bottom:2px}
 
   <div class="park">
     <h3 style="font-size:16px;color:var(--acc);margin:0 0 8px">주차 안내</h3>
-    <p class="small">HW컨벤션센터 주차장을 이용하실 수 있습니다.<br>주차 요원의 안내에 따라 주차해 주세요.<br>내비게이션에 "하림각" 또는 "HW컨벤션센터"를 입력해 주세요.</p>
-    <span class="tag">주차 공간이 붐빌 수 있으니 셔틀버스 이용을 권해드려요</span>
+    <p class="small">HW컨벤션센터 주차장을 이용하실 수 있습니다.<br>주차 요원의 안내에 따라 주차해 주세요.<br><span style="white-space:nowrap;letter-spacing:-.02em">내비게이션: "하림각" 또는 "HW컨벤션센터"</span></p>
+    
   </div>
 
   <div class="way">
@@ -281,9 +281,9 @@ footer .en{font-size:22px;color:var(--acc);display:block;margin-bottom:2px}
   </details>
   <details>
     <summary>신부측</summary>
-    <div class="acc"><div>신부 이유리</div></div>
-    <div class="acc"><div>아버지 이수기</div></div>
-    <div class="acc"><div>어머니 이미숙</div></div>
+    <div class="acc"><div>농협 805-12-643955<br><span class="muted">신부 이유리</span></div><button class="btn" type="button" data-copy="농협 805-12-643955">복사</button></div>
+    <div class="acc"><div>농협 356-1513-5774-63<br><span class="muted">아버지 이수기</span></div><button class="btn" type="button" data-copy="농협 356-1513-5774-63">복사</button></div>
+    <div class="acc"><div>농협 356-0335-3260-93<br><span class="muted">어머니 이미숙</span></div><button class="btn" type="button" data-copy="농협 356-0335-3260-93">복사</button></div>
   </details>
 </section>
 
