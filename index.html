@@ -88,7 +88,10 @@ p{margin:0}
 .lb .track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .lb .track::-webkit-scrollbar{display:none}
 .lb figure{flex:0 0 100%;scroll-snap-align:center;margin:0;display:grid;place-items:center;padding:56px 12px}
-.lb figure img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.lb figure{height:100%;min-width:0}
+.lb figure img{width:auto;height:auto;max-width:100%;max-height:calc(100vh - 112px);max-height:calc(100dvh - 112px);object-fit:contain}
+.lb.one .nav,.lb.one .cnt{display:none}
+.map{cursor:zoom-in}
 .lb .x,.lb .nav{position:absolute;z-index:2;background:none;border:0;color:#fff;cursor:pointer;width:48px;height:48px;font-size:26px;font-family:inherit}
 .lb .x{top:8px;right:8px}
 .lb .prev{left:4px;top:50%;transform:translateY(-50%)}.lb .next{right:4px;top:50%;transform:translateY(-50%)}
@@ -376,26 +379,38 @@ footer .en{font-size:22px;color:var(--acc);display:block;margin-bottom:2px}
 
   // 갤러리 + 크게 보기
   const gal = document.getElementById("gal"), lb = document.getElementById("lb"), track = document.getElementById("track"), cnt = document.getElementById("cnt");
-  const ENLARGE = false; // true로 바꾸면 사진을 눌러 크게 볼 수 있어요
+  const ENLARGE = true; // false로 바꾸면 사진을 눌러도 열리지 않아요
   gal.innerHTML = PHOTOS.map((p, i) => ENLARGE
     ? `<button type="button" data-i="${i}" aria-label="사진 ${i+1} 크게 보기"><img src="images/${p}.jpg" alt="" loading="lazy"></button>`
     : `<div class="tile"><img src="images/${p}.jpg" alt="" loading="lazy"></div>`).join("");
-  track.innerHTML = PHOTOS.map(p => `<figure><img src="images/${p}.jpg" alt="" loading="lazy"></figure>`).join("");
-  let cur = 0;
+  // 크게 보기: 화면 안에 사진 전체가 들어오게 보여줘요 (갤러리 사진, 약도)
+  let cur = 0, shown = [];
   const go = (i, smooth = true) => {
-    cur = Math.max(0, Math.min(PHOTOS.length - 1, i));
+    cur = Math.max(0, Math.min(shown.length - 1, i));
     track.scrollTo({ left: cur * track.clientWidth, behavior: smooth ? "smooth" : "auto" });
-    cnt.textContent = `${cur + 1} / ${PHOTOS.length}`;
+    cnt.textContent = `${cur + 1} / ${shown.length}`;
+  };
+  const openViewer = (srcs, i, label) => {
+    if (shown !== srcs) { shown = srcs; track.innerHTML = srcs.map(s => `<figure><img src="${s}" alt=""></figure>`).join(""); }
+    lb.classList.toggle("one", srcs.length < 2);
+    lb.setAttribute("aria-label", label);
+    lb.classList.add("open"); document.body.style.overflow = "hidden";
+    go(i, false);
   };
   const close = () => { lb.classList.remove("open"); document.body.style.overflow = ""; };
+  const photoSrcs = PHOTOS.map(p => `images/${p}.jpg`), mapSrcs = ["images/map.jpg"];
   gal.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
-    lb.classList.add("open"); document.body.style.overflow = "hidden";
-    go(+b.dataset.i, false);
+    openViewer(photoSrcs, +b.dataset.i, "사진 크게 보기");
   });
+  const mapBox = document.querySelector(".map");
+  mapBox.setAttribute("role", "button"); mapBox.tabIndex = 0; mapBox.setAttribute("aria-label", "약도 크게 보기");
+  mapBox.addEventListener("click", () => openViewer(mapSrcs, 0, "약도 크게 보기"));
+  mapBox.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openViewer(mapSrcs, 0, "약도 크게 보기"); } });
+  lb.addEventListener("click", e => { if (e.target.tagName === "FIGURE") close(); });
   track.addEventListener("scroll", () => {
     const i = Math.round(track.scrollLeft / track.clientWidth);
-    if (i !== cur) { cur = i; cnt.textContent = `${cur + 1} / ${PHOTOS.length}`; }
+    if (i !== cur && shown.length) { cur = i; cnt.textContent = `${cur + 1} / ${shown.length}`; }
   });
   lb.querySelector(".x").addEventListener("click", close);
   lb.querySelector(".prev").addEventListener("click", () => go(cur - 1));
