@@ -79,6 +79,7 @@ p{margin:0}
 /* 갤러리 */
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 -28px}
 .gal button{all:unset;cursor:pointer;aspect-ratio:3/4;overflow:hidden;background:var(--soft)}
+.gal .tile{aspect-ratio:3/4;overflow:hidden;background:var(--soft)}
 .gal button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .gal img{transition:transform .5s}
 .gal button:hover img{transform:scale(1.04)}
@@ -375,7 +376,10 @@ footer .en{font-size:22px;color:var(--acc);display:block;margin-bottom:2px}
 
   // 갤러리 + 크게 보기
   const gal = document.getElementById("gal"), lb = document.getElementById("lb"), track = document.getElementById("track"), cnt = document.getElementById("cnt");
-  gal.innerHTML = PHOTOS.map((p, i) => `<button type="button" data-i="${i}" aria-label="사진 ${i+1} 크게 보기"><img src="images/${p}.jpg" alt="" loading="lazy"></button>`).join("");
+  const ENLARGE = false; // true로 바꾸면 사진을 눌러 크게 볼 수 있어요
+  gal.innerHTML = PHOTOS.map((p, i) => ENLARGE
+    ? `<button type="button" data-i="${i}" aria-label="사진 ${i+1} 크게 보기"><img src="images/${p}.jpg" alt="" loading="lazy"></button>`
+    : `<div class="tile"><img src="images/${p}.jpg" alt="" loading="lazy"></div>`).join("");
   track.innerHTML = PHOTOS.map(p => `<figure><img src="images/${p}.jpg" alt="" loading="lazy"></figure>`).join("");
   let cur = 0;
   const go = (i, smooth = true) => {
