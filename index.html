@@ -111,8 +111,17 @@ p{margin:0}
 .empty{width:100%;height:100%;display:grid;place-items:center;background:var(--soft);border:1px dashed #b9c7ae;color:var(--muted);font-size:12px}
 /* 오시는 길 */
 .place{font-size:18px;margin-bottom:4px}
-.map{background:#fff;border:1px solid var(--line);margin:26px 0 12px}
-.map img{height:auto}
+.map{background:var(--card);border:1px solid var(--line);margin:26px 0 12px;padding:14px 8px 6px}
+.mapsvg{display:block;width:100%;height:auto;font-family:"Gowun Batang",serif}
+.mapsvg .rd{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linecap:round}
+.mapsvg .rd rect{fill:var(--card)}
+.mapsvg .lab,.mapsvg .lab text{font-size:12px;fill:var(--muted);text-anchor:middle}
+.mapsvg .lab text[text-anchor="start"]{text-anchor:start}.mapsvg .lab text[text-anchor="end"]{text-anchor:end}
+.mapsvg .dot{fill:var(--ink)}
+.mapsvg .here{fill:var(--ink)}
+.mapsvg .here-ring{fill:none;stroke:var(--ink);stroke-width:1.1}
+.mapsvg .here-t{font-size:15px;font-weight:700;fill:var(--ink);text-anchor:middle;letter-spacing:.02em}
+.lb figure .mapsvg{background:var(--card);padding:18px 10px 8px;max-height:calc(100dvh - 112px)}
 .btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:40px}
 .btn{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font:14px "Gowun Batang",serif;cursor:pointer;border-radius:2px}
 .btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -236,7 +245,36 @@ footer .en{font-size:22px;color:var(--acc);display:block;margin-bottom:2px}
   <p class="sub en" style="font-size:16px">Location</p>
   <p class="place">HW컨벤션센터 3층 에메랄드홀</p>
   <p class="muted small">서울 종로구 자하문로 255 (부암동 190-3)<br>Tel. 02-396-7000</p>
-  <div class="map"><img src="images/map.jpg" alt="HW컨벤션센터 약도: 자하문터널을 지나 하림각 버스정류장 앞" loading="lazy"></div>
+  <div class="map"><svg class="mapsvg" viewBox="0 -6 360 298" role="img" aria-label="HW컨벤션센터 약도: 경복궁역에서 자하문로를 따라 자하문터널을 지나면 하림각 정류장 앞">
+    <g class="rd">
+      <path d="M80 22V266M80 64H14M80 142H296M296 22V266M296 72H350"/>
+      <rect x="190" y="137" width="56" height="10" rx="5"/>
+    </g>
+    <g class="lab">
+      <text x="80" y="14">북악터널 · 국민대</text>
+      <text x="80" y="282">홍제동 · 연희동</text>
+      <text x="14" y="56" text-anchor="start">구기터널</text>
+      <text x="296" y="14">안국동</text>
+      <text x="296" y="282">사직터널 · 신촌</text>
+      <text x="350" y="88" text-anchor="end">5호선</text>
+      <text x="350" y="105" text-anchor="end">광화문역</text>
+      <text x="218" y="131">자하문터널</text>
+      <text x="268" y="160">자하문로</text>
+      <text x="288" y="94" text-anchor="end">3호선 경복궁역</text>
+      <text x="288" y="111" text-anchor="end">3번 출구</text>
+      <text x="140" y="122">하림각 정류장</text>
+      <text x="46" y="188">상명대</text>
+    </g>
+    <g class="dot">
+      <circle cx="282" cy="130" r="2.6"/>
+      <circle cx="140" cy="131" r="2.6"/>
+      <circle cx="46" cy="172" r="2.6"/>
+    </g>
+    <circle class="here-ring" cx="140" cy="164" r="10"/>
+    <circle class="here" cx="140" cy="164" r="5.5"/>
+    <text class="here-t" x="140" y="194">HW컨벤션센터</text>
+    <text class="lab" x="140" y="213">하림각</text>
+  </svg></div>
   <div class="btns">
     <a class="btn" href="https://map.naver.com/p/search/HW%EC%BB%A8%EB%B2%A4%EC%85%98%EC%84%BC%ED%84%B0" target="_blank" rel="noopener">네이버지도</a>
     <a class="btn" href="https://map.kakao.com/link/search/HW%EC%BB%A8%EB%B2%A4%EC%85%98%EC%84%BC%ED%84%B0" target="_blank" rel="noopener">카카오맵</a>
@@ -390,14 +428,14 @@ footer .en{font-size:22px;color:var(--acc);display:block;margin-bottom:2px}
     cnt.textContent = `${cur + 1} / ${shown.length}`;
   };
   const openViewer = (srcs, i, label) => {
-    if (shown !== srcs) { shown = srcs; track.innerHTML = srcs.map(s => `<figure><img src="${s}" alt=""></figure>`).join(""); }
+    if (shown !== srcs) { shown = srcs; track.innerHTML = srcs.map(s => s.startsWith("<") ? `<figure>${s}</figure>` : `<figure><img src="${s}" alt=""></figure>`).join(""); }
     lb.classList.toggle("one", srcs.length < 2);
     lb.setAttribute("aria-label", label);
     lb.classList.add("open"); document.body.style.overflow = "hidden";
     go(i, false);
   };
   const close = () => { lb.classList.remove("open"); document.body.style.overflow = ""; };
-  const photoSrcs = PHOTOS.map(p => `images/${p}.jpg`), mapSrcs = ["images/map.jpg"];
+  const photoSrcs = PHOTOS.map(p => `images/${p}.jpg`), mapSrcs = [document.querySelector(".map").innerHTML.trim()];
   gal.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     openViewer(photoSrcs, +b.dataset.i, "사진 크게 보기");
