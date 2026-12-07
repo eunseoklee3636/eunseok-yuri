@@ -132,7 +132,8 @@ summary::after{content:"＋";color:var(--muted)}
 details[open] summary::after{content:"－"}
 .acc{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-top:1px solid var(--line);font-size:14px;line-height:1.6}
 .acc .btn{min-height:36px;padding:0 14px;font-size:13px;flex:none}
-.acc .muted{color:var(--ink);font-weight:700}
+.acc > div{color:var(--ink);font-weight:700}
+.acc .muted{color:var(--muted);font-weight:400}
 /* 함께한 시간 + 마무리 */
 .since{font-size:19px;line-height:1.7;letter-spacing:.01em}
 .since small{display:block;font-size:13px;color:var(--muted);margin-top:6px}
