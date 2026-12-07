@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>이은석 ♥ 이유리 결혼합니다</title>
 <meta name="description" content="2027년 2월 27일 토요일 오후 2시, HW컨벤션센터 3층 에메랄드홀">
 <meta property="og:type" content="website">
@@ -112,7 +112,8 @@ p{margin:0}
 .btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:40px}
 .btn{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font:14px "Gowun Batang",serif;cursor:pointer;border-radius:2px}
 .btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.way{text-align:left;border-top:1px solid var(--line);padding:22px 2px}
+html{touch-action:pan-x pan-y}
+.way{text-align:left;background:var(--soft);padding:22px 20px;margin:0 -6px 6px;border-radius:2px}
 .way h3{font-size:16px;font-weight:700;margin:0 0 8px;color:var(--acc)}
 .way p,.way li{font-size:14px;line-height:1.9}
 .way ul{margin:0;padding-left:18px}
@@ -140,6 +141,8 @@ footer .en{font-size:22px;color:var(--acc);display:block;margin-bottom:2px}
 .bgm[hidden]{display:none}
 .bgm svg{width:20px;height:20px}
 .bgm.on svg{animation:spin 6s linear infinite}
+.bgm::after{content:"";position:absolute;width:26px;height:1.6px;background:currentColor;transform:rotate(-45deg);border-radius:1px}
+.bgm.on::after{display:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .share{display:grid;padding:0 28px 8px}
 .share:has(.kakao[hidden]){display:none}
@@ -191,7 +194,7 @@ footer .en{font-size:22px;color:var(--acc);display:block;margin-bottom:2px}
 
 <section class="rv" style="padding-bottom:28px">
   <p class="names"><b>이은석</b>, <b>이유리</b> 결혼합니다.</p>
-  <p class="small">서로를 알아가며 함께 웃었던 날들이 모여<br>이제 같은 길을 함께 걸어가려 합니다.<br><br>저희의 첫걸음을 따뜻한 마음으로<br>지켜봐 주시면 감사하겠습니다.<br>바쁘시더라도 편한 마음으로 오셔서<br>축하해 주세요.</p>
+  <p class="small">서로에게 건넨 평범한 단어들이 모여<br>함께 걸어갈 길을 만들어 주었습니다.<br><br>긴 여정의 시작에 함께하시어<br>따뜻한 사랑을 더해 주세요.</p>
 </section>
 
 
@@ -305,7 +308,7 @@ footer .en{font-size:22px;color:var(--acc);display:block;margin-bottom:2px}
 <button class="bgm" id="bgm" type="button" aria-label="배경음악 켜기" hidden>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
 </button>
-<audio id="audio" src="music/bgm.mp3" loop preload="metadata"></audio>
+<audio id="audio" src="music/bgm.mp3" loop preload="auto"></audio>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
   <button class="x" type="button" aria-label="닫기">✕</button>
@@ -415,13 +418,35 @@ footer .en{font-size:22px;color:var(--acc);display:block;margin-bottom:2px}
     }
   });
 
-  // 배경음악 (music/bgm.mp3 파일이 있을 때만 버튼이 보여요)
+  // 사진 확대 막기 (두 손가락 확대, 아이폰 확대 제스처)
+  document.addEventListener("gesturestart", e => e.preventDefault());
+  document.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+
+  // 배경음악: 처음엔 켜진 상태. 브라우저가 소리 자동재생을 막으면 첫 터치 때 시작해요.
   const audio = document.getElementById("audio"), bgm = document.getElementById("bgm");
+  let wantMusic = true;
+  const showMusic = () => {
+    const on = !audio.paused;
+    bgm.classList.toggle("on", on);
+    bgm.setAttribute("aria-label", on ? "배경음악 끄기" : "배경음악 켜기");
+  };
+  const playMusic = () => audio.play().then(showMusic, showMusic);
   audio.addEventListener("loadedmetadata", () => { bgm.hidden = false; });
-  bgm.addEventListener("click", async () => {
-    if (audio.paused) {
-      try { await audio.play(); bgm.classList.add("on"); bgm.setAttribute("aria-label", "배경음악 끄기"); } catch { say("음악을 재생할 수 없어요"); }
-    } else { audio.pause(); bgm.classList.remove("on"); bgm.setAttribute("aria-label", "배경음악 켜기"); }
+  audio.addEventListener("play", showMusic); audio.addEventListener("pause", showMusic);
+  bgm.addEventListener("click", () => {
+    if (audio.paused) { wantMusic = true; playMusic(); } else { wantMusic = false; audio.pause(); }
+  });
+  const unlockEvents = ["pointerup", "touchend", "mousedown", "keydown"];
+  const unlock = e => {
+    if (bgm.contains(e.target)) return;
+    if (wantMusic && audio.paused) playMusic();
+    unlockEvents.forEach(t => document.removeEventListener(t, unlock, true));
+  };
+  unlockEvents.forEach(t => document.addEventListener(t, unlock, true));
+  playMusic();
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) audio.pause();
+    else if (wantMusic) playMusic();
   });
 
   // 카카오톡 공유
